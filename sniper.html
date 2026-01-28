@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SNIPER NACIONAL</title>
+    <style>
+        :root { --red: #ff3e3e; --bg: #0a0a0a; --card: #161616; --text: #eee; }
+        body { font-family: 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center; }
+        .app { width: 100%; max-width: 450px; background: var(--card); padding: 25px; border-radius: 20px; border: 1px solid #333; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+        .header { text-align: center; margin-bottom: 25px; border-bottom: 1px solid #333; padding-bottom: 15px; }
+        .header h1 { font-size: 1.4rem; color: var(--red); margin: 0; letter-spacing: 3px; }
+        .header p { font-size: 0.7rem; color: #666; margin: 5px 0 0; }
+        label { font-size: 11px; color: var(--red); font-weight: bold; text-transform: uppercase; display: block; margin-top: 15px; }
+        input, select { width: 100%; background: #222; border: 1px solid #444; color: #fff; padding: 14px; border-radius: 10px; margin-top: 5px; font-size: 16px; box-sizing: border-box; }
+        .grid-valores { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .btn-val { background: #333; border: 1px solid #444; color: #ccc; padding: 8px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+        .btn-val:active { background: var(--red); color: #fff; }
+        .btn-main { width: 100%; padding: 18px; background: var(--red); color: #fff; border: none; border-radius: 12px; font-weight: bold; font-size: 16px; margin-top: 30px; cursor: pointer; box-shadow: 0 5px 15px rgba(255,62,62,0.3); }
+        #msg { display: none; background: #00ff0022; color: #00ff00; text-align: center; padding: 10px; border-radius: 8px; margin-top: 15px; font-size: 13px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <div class="header">
+        <h1>SNIPER v28.5</h1>
+        <p>BUSCADOR NACIONAL PROGRESSIVO</p>
+    </div>
+    
+    <label>🌍 Cidade (Nível Nacional)</label>
+    <input type="text" id="cidade" placeholder="Ex: Curitiba, Serra, Uberlândia...">
+
+    <label>📍 Bairros (Separados por vírgula)</label>
+    <input type="text" id="bairro" placeholder="Ex: Portão, Luizote, Madureira">
+
+    <label>🏠 Tipo de Imóvel</label>
+    <select id="tipo">
+        <option value="Casa, Kitnet ou Porão">Casa / Kitnet / Porão</option>
+        <option value="Apartamento">Apartamento / Studio</option>
+        <option value="Todos os tipos">Todos os tipos</option>
+    </select>
+
+    <label>💰 Valor Máximo (R$)</label>
+    <input type="number" id="valor" placeholder="Ex: 850">
+    <div class="grid-valores">
+        <button class="btn-val" onclick="setValor(750)">R$ 750</button>
+        <button class="btn-val" onclick="setValor(900)">R$ 900</button>
+        <button class="btn-val" onclick="setValor(1100)">R$ 1.100</button>
+    </div>
+
+    <button class="btn-main" onclick="gerarComando()">COPIAR COMANDO SNIPER</button>
+    
+    <div id="msg">✓ COMANDO COPIADO! COLE NO CHAT.</div>
+</div>
+
+<script>
+    function setValor(v) { document.getElementById('valor').value = v; }
+
+    function gerarComando() {
+        const c = document.getElementById('cidade').value;
+        const b = document.getElementById('bairro').value;
+        const t = document.getElementById('tipo').value;
+        const v = document.getElementById('valor').value;
+
+        if(!c || !b || !v) { alert("Operador, preencha os dados da missão."); return; }
+
+        const dataAtual = new Date().toLocaleDateString('pt-BR');
+        const comando = EXECUTAR PROTOCOLO SNIPER NACIONAL\n +
+                      DATA: ${dataAtual}\n +
+                      CIDADE: ${c}\n +
+                      BAIRROS: ${b}\n +
+                      TIPO: ${t}\n +
+                      VALOR MÁXIMO: ${v}\n +
+                      FILTRO: Somente hoje, Proprietário Direto, WhatsApp Verificado.;
+
+        navigator.clipboard.writeText(comando).then(() => {
+            const m = document.getElementById('msg');
+            m.style.display = 'block';
+            setTimeout(() => { m.style.display = 'none'; }, 4000);
+        });
+    }
+</script>
+
+</body>
+</html>
